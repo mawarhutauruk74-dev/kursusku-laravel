@@ -1,0 +1,15 @@
+AI USAGE LOG - PRAKTIKUM 13
+
+Project: KursusKu Laravel
+
+Penggunaan AI:
+1. Membantu implementasi fitur pencarian kursus berdasarkan kata kunci.
+2. Membantu implementasi filter berdasarkan status kursus.
+3. Membantu implementasi pagination dengan batas 10 data per halaman.
+4. Membantu memastikan parameter pencarian tetap terbawa ketika berpindah halaman menggunakan withQueryString().
+5. Membantu pengujian kondisi ketika kursus tidak ditemukan.
+6. Membantu pengujian fitur tanpa JavaScript.
+7. Membantu penyusunan test matrix dan dokumentasi evidence.
+
+Hasil:
+Fitur pencarian, filter, empty state, dan pagination telah diimplementasikan dan diuji. Pengujian tanpa JavaScript juga berhasil.

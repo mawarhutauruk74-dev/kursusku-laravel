@@ -14,24 +14,23 @@ class CourseController extends Controller
     // Menampilkan daftar kursus
     public function index(Request $request): View
     {
-        $search = $request->input('search');
-        $status = $request->input('status');
+        $search = trim((string) $request->query('q'));
+        $status = trim((string) $request->query('status'));
+
+        $allowedStatuses = ['open', 'closed', 'draft'];
 
         $courses = Course::query()
-            ->when($search, function ($query, $search) {
+            ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
-                    $q->where('code', 'like', '%' . $search . '%')
-                        ->orWhere('name', 'like', '%' . $search . '%')
-                        ->orWhere('description', 'like', '%' . $search . '%');
+                    $q->where('code', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%");
                 });
             })
             ->when(
-                in_array($status, ['draft', 'open', 'closed'], true),
-                function ($query) use ($status) {
-                    $query->where('status', $status);
-                }
+                in_array($status, $allowedStatuses, true),
+                fn ($query) => $query->where('status', $status)
             )
-            ->orderBy('start_date')
+            ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
 
@@ -51,9 +50,7 @@ class CourseController extends Controller
     // Menyimpan kursus baru
     public function store(StoreCourseRequest $request)
     {
-        $validated = $request->validated();
-
-        Course::create($validated);
+        Course::create($request->validated());
 
         return redirect()
             ->route('courses.index')
@@ -77,9 +74,7 @@ class CourseController extends Controller
         UpdateCourseRequest $request,
         Course $course
     ) {
-        $validated = $request->validated();
-
-        $course->update($validated);
+        $course->update($request->validated());
 
         return redirect()
             ->route('courses.index')

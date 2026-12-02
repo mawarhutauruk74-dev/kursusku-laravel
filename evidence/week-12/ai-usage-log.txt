@@ -1,0 +1,24 @@
+AI USAGE LOG – PRAKTIKUM 12
+Project: KursusKu Laravel
+
+AI yang digunakan: ChatGPT
+
+Bentuk penggunaan AI:
+1. Membantu memahami relasi tabel Course,
+   Participant, dan Enrollment.
+2. Membantu memeriksa struktur migration dan
+   foreign key.
+3. Membantu memeriksa model dan relasi Eloquent.
+4. Membantu memperbaiki EnrollmentController.
+5. Membantu menyusun form enrollment.
+6. Membantu menerapkan validasi agar peserta
+   tidak mendaftar kursus yang sama dua kali.
+7. Membantu memeriksa laporan enrollment.
+8. Membantu memahami dan menguji cascade delete.
+
+AI digunakan sebagai alat bantu untuk memahami,
+memeriksa, dan memperbaiki kode selama pengerjaan.
+Implementasi dan pengujian dilakukan pada project
+KursusKu Laravel.
+
+Tanggal pengerjaan: 12 November 2026.
